@@ -9,20 +9,20 @@ from sys import argv
 from PIL import Image, ImageOps
 
 if len(argv) != 3:
-    raise SystemExit('Usage: python scripts/optimize_images.py SOURCE_DIR OUTPUT_DIR')
+    raise SystemExit("Usage: python scripts/optimize_images.py SOURCE_DIR OUTPUT_DIR")
 
 source, output = Path(argv[1]), Path(argv[2])
 output.mkdir(parents=True, exist_ok=True)
 
 for file in source.iterdir():
-    if file.suffix.lower() not in {'.jpg', '.jpeg', '.png', '.webp'}:
+    if file.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
         continue
 
     with Image.open(file) as original:
-        image = ImageOps.exif_transpose(original).convert('RGB')
+        image = ImageOps.exif_transpose(original).convert("RGB")
         for width in (480, 960):
             resized = image.copy()
             resized.thumbnail((width, width), Image.Resampling.LANCZOS)
-            path = output / f'{file.stem}-{width}.webp'
-            resized.save(path, 'WEBP', quality=80, method=6)
-            print(f'Wrote {path}')
+            path = output / f"{file.stem}-{width}.webp"
+            resized.save(path, "WEBP", quality=80, method=6)
+            print(f"Wrote {path}")
